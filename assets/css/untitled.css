@@ -471,6 +471,11 @@ body {
 }
 
 @media (max-width: 767.98px) {
+  #logo {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
   .publications-header {
     align-items: flex-start;
     flex-direction: column;
