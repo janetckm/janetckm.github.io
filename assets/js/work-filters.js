@@ -17,7 +17,7 @@
       types: heading.dataset.workTypes.split(/\s+/)
     };
   });
-  var publicationCount = publications.querySelectorAll(".publication-entry").length;
+  var publicationEntries = Array.from(publications.querySelectorAll(".publication-entry"));
 
   function countLabel(count, singular) {
     return count + " " + singular + (count === 1 ? "" : "s");
@@ -25,6 +25,7 @@
 
   function applyFilter(filter) {
     var visibleProjects = 0;
+    var visiblePublications = 0;
 
     entries.forEach(function (entry) {
       var visible = filter === "all" || entry.types.indexOf(filter) !== -1;
@@ -34,7 +35,16 @@
       }
     });
 
-    publications.hidden = filter !== "all" && filter !== "publications";
+    publicationEntries.forEach(function (entry) {
+      var types = (entry.dataset.workTypes || "").split(/\s+/);
+      var visible = filter === "all" || filter === "publications" || types.indexOf(filter) !== -1;
+      entry.hidden = !visible;
+      if (visible) {
+        visiblePublications += 1;
+      }
+    });
+
+    publications.hidden = visiblePublications === 0;
     projects.hidden = visibleProjects === 0;
     buttons.forEach(function (button) {
       var selected = button.dataset.filter === filter;
@@ -42,14 +52,14 @@
       button.setAttribute("aria-pressed", String(selected));
     });
 
-    if (filter === "all") {
-      status.textContent = countLabel(publicationCount, "publication") +
-        " and " + countLabel(visibleProjects, "project");
-    } else if (filter === "publications") {
-      status.textContent = countLabel(publicationCount, "publication");
-    } else {
-      status.textContent = countLabel(visibleProjects, "project");
+    var counts = [];
+    if (visiblePublications > 0) {
+      counts.push(countLabel(visiblePublications, "publication"));
     }
+    if (visibleProjects > 0) {
+      counts.push(countLabel(visibleProjects, "project"));
+    }
+    status.textContent = counts.length ? counts.join(" and ") : "0 results";
   }
 
   buttons.forEach(function (button) {

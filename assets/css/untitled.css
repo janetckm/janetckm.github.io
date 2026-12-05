@@ -331,6 +331,14 @@ body {
   scroll-margin-top: 90px;
 }
 
+.projects-page .publications {
+  padding-bottom: 24px;
+}
+
+.projects-page .publications:not([hidden]) + #selected-projects {
+  padding-top: 24px;
+}
+
 .publications-header {
   display: flex;
   justify-content: space-between;
@@ -349,12 +357,25 @@ body {
   color: #666;
 }
 
-.publications h2 {
+.publications h2,
+#selected-projects .heading h2 {
   margin: 0;
+  color: #333;
   font-size: 26px;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
+}
+
+#selected-projects .heading {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+#selected-projects .heading .publications-eyebrow {
+  max-width: none;
+  margin: 0 0 8px;
+  text-align: left;
 }
 
 .publications-profile-links {
