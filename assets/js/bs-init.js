@@ -14,7 +14,7 @@ $(document).ready(function(){
 		bg.css({
 			backgroundImage: el.css('background-image'),
 			backgroundSize: 'cover',
-			backgroundPosition: 'center',
+			backgroundPosition: el.css('background-position'),
 			position: 'absolute',
 			height:'200%',
 			width:'100%',
